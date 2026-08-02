@@ -1,0 +1,191 @@
+<div class="vehicle-form-small" style="margin: 20px">
+  <h3>{{ isEdit ? "Edit Vehicle" : "Create Vehicle" }}</h3>
+
+  <mat-dialog-content>
+    <form [formGroup]="form" (ngSubmit)="submit()" *ngIf="form">
+
+      <!-- Vehicle Number -->
+      <div class="form-field">
+        <mat-form-field appearance="outline" style="width:50%">
+          <mat-label>Vehicle Number</mat-label>
+
+          <input matInput formControlName="vehicleNumber" appSelectOnFocus>
+
+          <mat-error *ngIf="(isSubmitted || f['vehicleNumber'].touched) && f['vehicleNumber'].errors?.['required']">
+            <mat-icon color="warn">error</mat-icon>
+            Vehicle Number is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <!-- Vehicle Model -->
+      <div class="form-field">
+        <mat-form-field appearance="outline" style="width:50%">
+          <mat-label>Vehicle Model</mat-label>
+
+          <input matInput formControlName="vehicleModel" appSelectOnFocus>
+
+          <mat-error *ngIf="(isSubmitted || f['vehicleModel'].touched) && f['vehicleModel'].errors?.['required']">
+            <mat-icon color="warn">error</mat-icon>
+            Vehicle Model is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <!-- Vehicle Type -->
+      <div class="form-field">
+        <mat-form-field appearance="outline" style="width:50%">
+          <mat-label>Vehicle Type</mat-label>
+
+          <mat-select formControlName="vehicleType">
+            <mat-option value="Car">Car</mat-option>
+            <mat-option value="Bike">Bike</mat-option>
+            <mat-option value="SUV">SUV</mat-option>
+            <mat-option value="Van">Van</mat-option>
+            <mat-option value="Truck">Truck</mat-option>
+          </mat-select>
+
+          <mat-error *ngIf="(isSubmitted || f['vehicleType'].touched) && f['vehicleType'].errors?.['required']">
+            <mat-icon color="warn">error</mat-icon>
+            Vehicle Type is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <!-- Fuel Type -->
+      <div class="form-field">
+        <mat-form-field appearance="outline" style="width:50%">
+          <mat-label>Fuel Type</mat-label>
+
+          <mat-select formControlName="fuelType">
+            <mat-option value="Petrol">Petrol</mat-option>
+            <mat-option value="Diesel">Diesel</mat-option>
+            <mat-option value="CNG">CNG</mat-option>
+            <mat-option value="Electric">Electric</mat-option>
+            <mat-option value="Hybrid">Hybrid</mat-option>
+          </mat-select>
+
+          <mat-error *ngIf="(isSubmitted || f['fuelType'].touched) && f['fuelType'].errors?.['required']">
+            <mat-icon color="warn">error</mat-icon>
+            Fuel Type is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <!-- Transmission -->
+      <div class="form-field">
+        <mat-form-field appearance="outline" style="width:50%">
+          <mat-label>Transmission</mat-label>
+
+          <mat-select formControlName="transmission">
+            <mat-option value="Manual">Manual</mat-option>
+            <mat-option value="Automatic">Automatic</mat-option>
+          </mat-select>
+
+          <mat-error *ngIf="(isSubmitted || f['transmission'].touched) && f['transmission'].errors?.['required']">
+            <mat-icon color="warn">error</mat-icon>
+            Transmission is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <!-- Seating Capacity -->
+      <div class="form-field">
+        <mat-form-field appearance="outline" style="width:50%">
+          <mat-label>Seating Capacity</mat-label>
+
+          <input
+            matInput
+            formControlName="seatingCapacity"
+            (keypress)="allowOnlyNumbers($event)"
+            appSelectOnFocus>
+
+          <mat-error *ngIf="(isSubmitted || f['seatingCapacity'].touched) && f['seatingCapacity'].errors?.['required']">
+            <mat-icon color="warn">error</mat-icon>
+            Seating Capacity is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <!-- Rent Per Day -->
+      <div class="form-field">
+        <mat-form-field appearance="outline" style="width:50%">
+          <mat-label>Rent Per Day</mat-label>
+
+          <input
+            matInput
+            formControlName="rentPerDay"
+            (keypress)="allowOnlyNumbers($event)"
+            appSelectOnFocus>
+
+          <mat-error *ngIf="(isSubmitted || f['rentPerDay'].touched) && f['rentPerDay'].errors?.['required']">
+            <mat-icon color="warn">error</mat-icon>
+            Rent Per Day is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <!-- Location -->
+      <div class="form-field">
+        <mat-form-field appearance="outline" style="width:50%">
+          <mat-label>Location</mat-label>
+
+          <input matInput formControlName="location" appSelectOnFocus>
+
+          <mat-error *ngIf="(isSubmitted || f['location'].touched) && f['location'].errors?.['required']">
+            <mat-icon color="warn">error</mat-icon>
+            Location is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <!-- Availability -->
+      <div class="form-field">
+        <mat-label>Is Available?</mat-label>
+
+        <mat-radio-group formControlName="isAvailable" class="radio-group">
+          <mat-radio-button [value]="true" color="primary">
+            Available
+          </mat-radio-button>
+
+          <mat-radio-button [value]="false" color="warn">
+            Not Available
+          </mat-radio-button>
+        </mat-radio-group>
+      </div>
+
+      <br>
+
+      <!-- Status -->
+      <div class="form-field">
+        <mat-label>Is Active?</mat-label>
+
+        <mat-radio-group formControlName="isActive" class="radio-group">
+          <mat-radio-button [value]="true" color="primary">
+            Active
+          </mat-radio-button>
+
+          <mat-radio-button [value]="false" color="warn">
+            Inactive
+          </mat-radio-button>
+        </mat-radio-group>
+      </div>
+
+      <br>
+
+      <!-- Buttons -->
+      <button mat-flat-button color="primary">
+        {{ isEdit ? "Update" : "Save" }}
+      </button>
+
+      <button
+        mat-stroked-button
+        type="button"
+        (click)="dialogRef.close()"
+        style="margin-left:10px">
+        Cancel
+      </button>
+
+    </form>
+  </mat-dialog-content>
+</div>

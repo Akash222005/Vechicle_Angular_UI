@@ -1,0 +1,204 @@
+<div style="margin: 20px">
+
+  <div *ngIf="isLoading">
+    Loading....
+  </div>
+
+  <!-- Search Filters -->
+  <form
+    [formGroup]="filterForm"
+    style="margin-bottom:10px;display:flex;gap:10px;flex-wrap:wrap">
+
+    <mat-form-field appearance="outline">
+      <mat-label>Vehicle Number</mat-label>
+      <input matInput formControlName="vehicleNumber" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Vehicle Model</mat-label>
+      <input matInput formControlName="vehicleModel" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Vehicle Type</mat-label>
+      <input matInput formControlName="vehicleType" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Location</mat-label>
+      <input matInput formControlName="location" />
+    </mat-form-field>
+
+    <button
+      mat-stroked-button
+      type="button"
+      (click)="clearFilters()">
+      Clear
+    </button>
+
+    <button
+      mat-flat-button
+      color="primary"
+      type="button"
+      (click)="openAddDialog()">
+      Add Vehicle
+    </button>
+
+  </form>
+
+  <!-- Table -->
+
+  <table
+    mat-table
+    [dataSource]="dataSource"
+    matSort
+    class="mat-elevation-z8"
+    style="width:100%">
+
+    <!-- Vehicle Number -->
+    <ng-container matColumnDef="vehicleNumber">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>
+        Vehicle Number
+      </th>
+      <td mat-cell *matCellDef="let vehicle">
+        {{ vehicle.vehicleNumber }}
+      </td>
+    </ng-container>
+
+    <!-- Vehicle Model -->
+    <ng-container matColumnDef="vehicleModel">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>
+        Vehicle Model
+      </th>
+      <td mat-cell *matCellDef="let vehicle">
+        {{ vehicle.vehicleModel }}
+      </td>
+    </ng-container>
+
+    <!-- Vehicle Type -->
+    <ng-container matColumnDef="vehicleType">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>
+        Vehicle Type
+      </th>
+      <td mat-cell *matCellDef="let vehicle">
+        {{ vehicle.vehicleType }}
+      </td>
+    </ng-container>
+
+    <!-- Fuel Type -->
+    <ng-container matColumnDef="fuelType">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>
+        Fuel Type
+      </th>
+      <td mat-cell *matCellDef="let vehicle">
+        {{ vehicle.fuelType }}
+      </td>
+    </ng-container>
+
+    <!-- Transmission -->
+    <ng-container matColumnDef="transmission">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>
+        Transmission
+      </th>
+      <td mat-cell *matCellDef="let vehicle">
+        {{ vehicle.transmission }}
+      </td>
+    </ng-container>
+
+    <!-- Seating Capacity -->
+    <ng-container matColumnDef="seatingCapacity">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>
+        Seating Capacity
+      </th>
+      <td mat-cell *matCellDef="let vehicle">
+        {{ vehicle.seatingCapacity }}
+      </td>
+    </ng-container>
+
+    <!-- Rent Per Day -->
+    <ng-container matColumnDef="rentPerDay">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>
+        Rent / Day
+      </th>
+      <td mat-cell *matCellDef="let vehicle">
+        {{ vehicle.rentPerDay }}
+      </td>
+    </ng-container>
+
+    <!-- Location -->
+    <ng-container matColumnDef="location">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>
+        Location
+      </th>
+      <td mat-cell *matCellDef="let vehicle">
+        {{ vehicle.location }}
+      </td>
+    </ng-container>
+
+    <!-- Availability -->
+    <ng-container matColumnDef="isAvailable">
+      <th mat-header-cell *matHeaderCellDef>
+        Availability
+      </th>
+      <td mat-cell *matCellDef="let vehicle">
+        {{ vehicle.isAvailable ? 'Available' : 'Not Available' }}
+      </td>
+    </ng-container>
+
+    <!-- Status -->
+    <ng-container matColumnDef="isActive">
+      <th mat-header-cell *matHeaderCellDef>
+        Status
+      </th>
+      <td mat-cell *matCellDef="let vehicle">
+        {{ vehicle.isActive ? 'Active' : 'Inactive' }}
+      </td>
+    </ng-container>
+
+    <!-- Actions -->
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef>
+        Actions
+      </th>
+
+      <td mat-cell *matCellDef="let vehicle">
+
+        <button
+          mat-flat-button
+          color="primary"
+          (click)="openEditDialog(vehicle)">
+          Edit
+        </button>
+
+        <button
+          mat-flat-button
+          class="delete-btn"
+          (click)="delete(vehicle.vehicleId, vehicle.vehicleNumber)">
+          Delete
+        </button>
+
+      </td>
+
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+
+    <tr
+      mat-row
+      *matRowDef="let row; columns: displayedColumns">
+    </tr>
+
+  </table>
+
+  <!-- Pagination -->
+
+  <mat-paginator
+    [length]="totalRecords"
+    [pageSize]="pageSize"
+    [pageIndex]="pageIndex"
+    [pageSizeOptions]="[5,10,25,50]"
+    showFirstLastButtons
+    (page)="onPageChange($event)">
+  </mat-paginator>
+
+</div>
